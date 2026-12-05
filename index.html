@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大人のサークル帖 — 年齢・性別で探す 社会人サークル・陶芸・生け花・体験イベントナビ</title>
+  <meta
+    name="description"
+    content="自分の年齢と性別を入れるだけで、参加条件に合う社会人サークル・陶芸体験・生け花・茶道・金継ぎ・スポーツ・料理・読書会・ボードゲームなどの週末イベントをすぐに探せる無料Webアプリ。"
+  />
+  <meta name="theme-color" content="#f6f2ea" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="大人のサークル帖 — 年齢・性別で探す 社会人サークル・体験イベントナビ" />
+  <meta
+    property="og:description"
+    content="年齢と性別を入れるだけで、陶芸体験・生け花・茶道・スポーツ・料理・読書会など参加できる社会人サークル＆イベント54種を瞬時に表示。"
+  />
+  <meta property="og:image" content="https://pg-darksan.github.io/circle-finder/assets/images/hero-craft-studio.jpg" />
+  <meta property="og:url" content="https://pg-darksan.github.io/circle-finder/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "大人のサークル帖",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "description": "自分の年齢と性別を入力すると参加できる社会人サークルや陶芸体験・生け花などの週末イベントを探せるWebアプリ。",
+      "url": "https://pg-darksan.github.io/circle-finder/"
+    }
+  </script>
+</head>
+<body>
+  <!-- ================= Site Header ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="大人のサークル帖 トップへ">
+        <img src="./favicon.svg" alt="" class="brand-mark" width="38" height="38" />
+        <span class="brand-text">
+          <span class="brand-title">大人のサークル帖</span>
+          <span class="brand-sub">年齢・性別で探す 社会人サークル＆体験ナビ</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a href="#finder">条件入力</a>
+        <a href="#catalog">サークル一覧</a>
+        <a href="#portals">予約サイト一覧</a>
+      </nav>
+
+      <div class="header-actions">
+        <div
+          class="visitor-pill is-hidden"
+          id="header-visitor-pill"
+          title="これまでの累計来客数（1ブラウザにつき1日1回カウント）"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="visitor-pill-label">来客数</span>
+          <strong class="tabular" id="header-visitor-count">-</strong>
+        </div>
+
+        <button
+          type="button"
+          class="header-fav-btn"
+          id="header-fav-btn"
+          aria-pressed="false"
+          title="お気に入りに保存したサークルだけを表示"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>保存</span>
+          <span class="fav-count-badge tabular" id="header-fav-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="header-ad-btn"
+          id="header-ad-btn"
+          data-hisator-ad
+          aria-label="広告：HisatorNotebook のご紹介を見る"
+          title="広告：HisatorNotebook のご紹介を見る"
+        >
+          <picture>
+            <source srcset="./assets/images/hisator-logo.webp" type="image/webp" />
+            <img
+              src="./assets/images/hisator-logo.png"
+              alt=""
+              class="header-ad-logo"
+              width="22"
+              height="22"
+              decoding="async"
+            />
+          </picture>
+          <span class="header-ad-name">HisatorNotebook</span>
+          <span class="header-ad-tag">PR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Hero & Instant Age/Gender Finder ================= -->
+    <section class="hero" id="finder" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow">WEEKEND CIRCLES &amp; CRAFT WORKSHOPS</p>
+            <h1 id="hero-title">年齢と性別から、あなたが参加できるサークル・体験を。</h1>
+            <p class="hero-lead">
+              電動ろくろの陶芸体験や草月流・池坊の生け花、茶道・金継ぎなどの1日ものづくりから、
+              ゆるフットサル・低山ハイキング・料理・読書会・ボードゲームまで。
+              自分の年齢と性別を入れるだけで、参加対象に合う社会人サークルとイベントがすぐに見つかります。
+            </p>
+          </div>
+
+          <figure class="hero-photo-card" style="margin:0;">
+            <div class="hero-photo-wrap">
+              <img
+                src="./assets/images/hero-craft-studio.jpg"
+                alt="自然光が差し込むアトリエの木製テーブルに並ぶ手作りの陶器と季節の生け花"
+                width="1280"
+                height="714"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="hero-photo-caption">
+              <span>週末の小さな一歩を、手仕事や仲間と。</span>
+              <span class="hero-photo-tags">
+                <span>陶芸</span>
+                <span>生け花</span>
+                <span>社会人サークル</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Primary Interactive Profile Panel -->
+        <div class="profile-panel" role="region" aria-label="あなたの年齢・性別入力フォーム">
+          <div class="profile-panel-head">
+            <h2 class="profile-panel-title">
+              <span class="step-num" aria-hidden="true">1</span>
+              <span>あなたの年齢・性別を入れる（入力すると自動で絞り込み）</span>
+            </h2>
+            <button type="button" class="profile-reset-btn" id="profile-reset-btn">条件をリセット</button>
+          </div>
+
+          <div class="profile-controls-grid">
+            <!-- Age Input -->
+            <div class="field-group">
+              <label for="age-input" class="field-label">
+                <span>あなたの年齢</span>
+                <span class="field-hint">18〜99歳</span>
+              </label>
+              <div class="age-input-wrap">
+                <button
+                  type="button"
+                  class="age-step-btn"
+                  id="age-dec-btn"
+                  aria-label="年齢を1歳減らす"
+                >
+                  −
+                </button>
+                <div class="age-number-box">
+                  <input
+                    type="number"
+                    id="age-input"
+                    class="age-input"
+                    min="18"
+                    max="99"
+                    inputmode="numeric"
+                    placeholder="例: 28"
+                    aria-label="年齢を入力"
+                  />
+                  <span class="age-unit">歳</span>
+                </div>
+                <button
+                  type="button"
+                  class="age-step-btn"
+                  id="age-inc-btn"
+                  aria-label="年齢を1歳増やす"
+                >
+                  ＋
+                </button>
+              </div>
+              <div class="quick-age-chips" id="quick-age-chips" aria-label="年代クイック入力">
+                <button type="button" class="quick-chip" data-quick-age="23">20代前半 (23)</button>
+                <button type="button" class="quick-chip" data-quick-age="28">20代後半 (28)</button>
+                <button type="button" class="quick-chip" data-quick-age="34">30代 (34)</button>
+                <button type="button" class="quick-chip" data-quick-age="43">40代 (43)</button>
+                <button type="button" class="quick-chip" data-quick-age="55">50代 (55)</button>
+                <button type="button" class="quick-chip" data-quick-age="65">60代〜 (65)</button>
+              </div>
+            </div>
+
+            <!-- Gender Input -->
+            <div class="field-group">
+              <span class="field-label" id="gender-label">
+                <span>あなたの性別</span>
+                <span class="field-hint">限定枠・男女別年齢枠を自動判定</span>
+              </span>
+              <div class="gender-segment" id="gender-segment" role="group" aria-labelledby="gender-label">
+                <button type="button" class="gender-btn" id="gender-male-btn" data-gender="male" aria-pressed="false">
+                  男性
+                </button>
+                <button type="button" class="gender-btn" id="gender-female-btn" data-gender="female" aria-pressed="false">
+                  女性
+                </button>
+                <button type="button" class="gender-btn is-active" id="gender-any-btn" data-gender="any" aria-pressed="true">
+                  指定なし
+                </button>
+              </div>
+              <p class="gender-note">
+                「男性」「女性」を選ぶと、女性限定の生け花・ヨガや男性限定の料理・サウナ部、男女別の対象年齢枠も正確に反映されます。
+              </p>
+            </div>
+
+            <!-- Area Select -->
+            <div class="field-group">
+              <label for="area-select" class="field-label">
+                <span>希望エリア（任意）</span>
+                <span class="field-hint">オンライン可</span>
+              </label>
+              <select id="area-select" class="styled-select" aria-label="希望エリアを選択"></select>
+              <p class="gender-note">
+                お住まいの地域やオンライン開催に絞って表示できます。
+              </p>
+            </div>
+          </div>
+
+          <!-- Live Result Summary Strip -->
+          <div class="match-summary-bar is-prompt" id="match-summary-bar" role="status" aria-live="polite">
+            <div class="match-summary-main">
+              <span class="match-count-number tabular" id="match-count-number">54 件</span>
+              <span class="match-summary-text" id="match-summary-text"></span>
+            </div>
+            <div class="match-summary-sub">
+              <label class="toggle-ineligible is-hidden" id="toggle-ineligible-wrap">
+                <input type="checkbox" id="toggle-ineligible" />
+                <span>条件外のイベントも比較表示</span>
+              </label>
+              <button type="button" class="share-btn" id="share-url-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span>条件URLをコピー</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Catalog Section ================= -->
+    <section class="catalog-section" id="catalog" aria-label="参加できるサークル・イベント一覧">
+      <div class="container">
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="ジャンル別絞り込み"></div>
+
+        <!-- Secondary Style Chips + Search + Sort -->
+        <div class="toolbar-row">
+          <div class="style-chips" id="style-chips" aria-label="参加スタイルで絞り込み"></div>
+
+          <div class="search-sort-group">
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="陶芸・生け花・ボドゲ等で検索..."
+                aria-label="キーワードでサークルや体験を検索"
+              />
+              <button
+                type="button"
+                id="search-clear-btn"
+                class="search-clear-btn is-hidden"
+                aria-label="検索キーワードをクリア"
+              >
+                ×
+              </button>
+            </div>
+
+            <select id="sort-select" class="sort-select" aria-label="並び替え">
+              <option value="recommended">おすすめ順（年代フィット）</option>
+              <option value="fee-asc">料金が安い順</option>
+              <option value="solo-desc">お一人参加率が高い順</option>
+              <option value="beginner">初心者向け順</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <span id="visible-count-label" class="tabular" style="font-size:13px;font-weight:700;color:var(--ink-secondary);">表示中：54 件</span>
+          <span style="font-size:12px;color:var(--ink-muted);">各カードの「開催を探す ↗」から実際の予約・募集ページへ移動できます</span>
+        </div>
+
+        <!-- Circle Cards Grid -->
+        <div class="cards-grid" id="cards-grid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state is-hidden" id="empty-state">
+          <h3>条件に一致するサークル・体験が見つかりませんでした</h3>
+          <p>絞り込みタグやエリア・キーワードを少し緩めると、参加できるイベントが表示されます。</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">ジャンル・タグの絞り込みを解除</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Native PR Banner (HisatorNotebook) ================= -->
+    <section
+      class="hisator-promo-section"
+      id="hisator-promo-section"
+      data-hisator-ad
+      aria-label="広告：HisatorNotebook のご案内"
+    >
+      <div class="container">
+        <aside class="hisator-promo-card" id="inline-hisator-banner">
+          <picture>
+            <source srcset="./assets/images/hisator-logo.webp" type="image/webp" />
+            <img
+              src="./assets/images/hisator-logo.png"
+              alt="HisatorNotebook 公式ロゴ"
+              class="hisator-promo-logo"
+              width="64"
+              height="64"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+
+          <div>
+            <div class="hisator-promo-eyebrow">
+              <span class="hisator-ad-pill">広告 · PR</span>
+              <span>制作者のおすすめアプリ · Windows / Android 対応</span>
+            </div>
+            <h2 class="hisator-promo-title">
+              趣味の体験メモも、サークルの予定・作例写真も HisatorNotebook にまとめて整理
+            </h2>
+            <p class="hisator-promo-desc">
+              <strong>HisatorNotebook</strong> は、マインドマップ・ノート・PDF直接書き込み・動画メモ・AI連携をひとつに統合したオールインワンワークスペース。
+              陶芸の釉薬レシピや生け花の作例メモ、行きたい体験リスト・資格学習ノートの整理に活躍します。
+            </p>
+            <div class="hisator-promo-tags">
+              <span>階層マインドマップ</span>
+              <span>ノート・PDF編集</span>
+              <span>動画メモ</span>
+              <span>AI連携</span>
+              <span>Windows / Android</span>
+            </div>
+          </div>
+
+          <div class="hisator-promo-actions">
+            <a
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="hisator-cta-btn"
+              id="inline-hisator-link"
+            >
+              <span>公式サイトを見る</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary hisator-adfree-btn"
+              id="inline-adfree-btn"
+              data-open-adfree
+            >
+              利用者 ID で広告を非表示
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= Verified External Portals Directory ================= -->
+    <section class="portals-section" id="portals" aria-labelledby="portals-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">LIVE SCHEDULE &amp; BOOKING PORTALS</p>
+          <h2 class="section-title" id="portals-heading">実際の最新日程・空き状況を主要サイトで探す</h2>
+          <p class="section-desc">
+            気になるジャンルが見つかったら、国内の代表的な体験予約・社会人サークル募集サイトから今週・今月の開催日程を直接チェックできます。
+          </p>
+        </div>
+        <div class="portals-grid" id="portals-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Site Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <img src="./favicon.svg" alt="" class="brand-mark" width="34" height="34" />
+            <span class="brand-text">
+              <span class="brand-title">大人のサークル帖</span>
+              <span class="brand-sub">社会人サークル・陶芸・生け花・体験ナビ</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            年齢・性別ごとの参加目安をもとに、社会人サークルや陶芸・生け花などの1日体験ワークショップを横断的に探せる無料ガイドです。
+            実際の参加条件・料金・最新スケジュールは各遷移先の公式ページにてご確認ください。
+          </p>
+          <div class="footer-visitors-card is-hidden" id="footer-visitor-card">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>累計来客数</span>
+            <strong class="footer-visitors-count tabular" id="footer-visitor-count">-</strong>
+            <span class="footer-visitors-unit">人（1日1回カウント）</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">人気の体験・ジャンル</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.asoview.com/leisure/17/" target="_blank" rel="noopener noreferrer">アソビュー！陶芸体験 ↗</a></li>
+            <li><a href="https://www.sogetsu.or.jp/experience/" target="_blank" rel="noopener noreferrer">いけばな草月流 体験レッスン ↗</a></li>
+            <li><a href="https://lesson.ikenobo.jp/" target="_blank" rel="noopener noreferrer">華道家元池坊 全国の教室検索 ↗</a></li>
+            <li><a href="https://tunagate.com/search" target="_blank" rel="noopener noreferrer">つなげーと 社会人サークル ↗</a></li>
+            <li><a href="https://www.street-academy.com/" target="_blank" rel="noopener noreferrer">ストアカ 大人の1回体験講座 ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Sponsored / PR &amp; 設定</h3>
+          <ul class="footer-links">
+            <li>
+              <a
+                href="https://hisator-notebook.com/"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                id="footer-hisator-link"
+              >
+                <strong>HisatorNotebook</strong> — マップ・ノート・動画・AIを1つに ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://hisator-notebook.com/features-windows.html" target="_blank" rel="sponsored noopener noreferrer">
+                HisatorNotebook Windows版の機能 ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://hisator-notebook.com/features-android.html" target="_blank" rel="sponsored noopener noreferrer">
+                HisatorNotebook Android版の機能 ↗
+              </a>
+            </li>
+            <li>
+              <button type="button" class="footer-link-btn" id="footer-adfree-btn" data-open-adfree>
+                HisatorNotebook 利用者 ID で広告を非表示
+              </button>
+            </li>
+            <li>
+              <a href="https://github.com/PG-Darksan/circle-finder" target="_blank" rel="noopener noreferrer">
+                GitHub Repository ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>大人のサークル帖 — 登録不要・無料</span>
+        <span>掲載サービス名・商標は各運営会社・流派に帰属します</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= Circle Detail Modal ================= -->
+  <div
+    class="modal-backdrop is-hidden"
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-modal-title"
+  >
+    <div class="modal-panel" id="detail-modal-content"></div>
+  </div>
+
+  <!-- ================= HisatorNotebook PR Modal ================= -->
+  <div
+    class="modal-backdrop is-hidden"
+    id="hisator-ad-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="hisator-ad-modal-title"
+  >
+    <div class="modal-panel modal-panel--narrow">
+      <div class="hisator-modal-top">
+        <div class="hisator-modal-bar">
+          <span class="hisator-modal-tag">SPONSORED / PR</span>
+          <button
+            type="button"
+            class="hisator-modal-close"
+            data-close-hisator-ad
+            aria-label="広告を閉じる"
+          >
+            ×
+          </button>
+        </div>
+        <div class="hisator-modal-brand">
+          <picture>
+            <source srcset="./assets/images/hisator-logo.webp" type="image/webp" />
+            <img src="./assets/images/hisator-logo.png" alt="HisatorNotebook" width="56" height="56" />
+          </picture>
+          <div>
+            <p class="hisator-modal-brand-name">HisatorNotebook</p>
+            <p class="hisator-modal-brand-sub">hisator-notebook.com · Windows / Android</p>
+          </div>
+        </div>
+        <h2 class="hisator-modal-headline" id="hisator-ad-modal-title">
+          マップもノートも動画も 1 つに。趣味も学びも整理するワークスペース
+        </h2>
+      </div>
+      <div class="hisator-modal-body">
+        <p style="font-size:13.5px;color:var(--ink-secondary);margin:0;">
+          <strong>HisatorNotebook</strong> は、階層マインドマップ・Markdownノート・PDF直接書き込み・動画メモ・AI連携を備えた統合ノートアプリです。
+          休日の体験記録や習い事の復習メモ、日々のアイデア整理に最適です。
+        </p>
+        <ul class="hisator-feature-list">
+          <li>階層マインドマップ</li>
+          <li>ノート・PDF直接編集</li>
+          <li>動画メモ＆分割画面</li>
+          <li>AI連携・30言語対応</li>
+        </ul>
+        <div class="hisator-modal-actions">
+          <a
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="hisator-cta-btn"
+            id="modal-hisator-link"
+          >
+            HisatorNotebook 公式サイトを見る ↗
+          </a>
+          <button type="button" class="btn btn-secondary" data-open-adfree>
+            HisatorNotebook の利用者 ID で広告を非表示
+          </button>
+        </div>
+        <p class="hisator-modal-note">
+          HisatorNotebook にログイン中の方は（Free プランでも可）、利用者 ID (UID) を登録すると本サイトの広告バナー・ボタンを非表示にできます。
+        </p>
+        <div style="text-align:right;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-hisator-ad>閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Ad-Free UID Modal ================= -->
+  <div
+    class="modal-backdrop is-hidden"
+    id="adfree-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adfree-modal-title"
+  >
+    <div class="modal-panel modal-panel--narrow">
+      <div class="adfree-header">
+        <h2 id="adfree-modal-title">HisatorNotebook 利用者 ID で広告非表示</h2>
+        <button type="button" class="adfree-close-btn" data-close-adfree aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body" style="padding-top:16px;">
+        <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px;">
+          HisatorNotebook にログインしている利用者 ID (UID) を入力すると、確認のうえ本サイトの広告を非表示にします（<code>pg-darksan.github.io</code> の他アプリと共通設定です）。
+        </p>
+        <div id="adfree-status-msg" class="status-msg is-hidden" role="status"></div>
+        <form class="adfree-form" id="adfree-form">
+          <label for="adfree-uid-input" class="field-label">利用者 ID (UID)</label>
+          <input
+            type="text"
+            id="adfree-uid-input"
+            class="text-input"
+            placeholder="例: abcdef123456"
+            autocomplete="off"
+          />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary btn-sm is-hidden" id="adfree-clear-btn">登録を解除</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="adfree-submit-btn">確認して保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data-circles.js" defer></script>
+  <script src="./js/visitor-counter.js" defer></script>
+  <script src="./js/hisator-ad.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
