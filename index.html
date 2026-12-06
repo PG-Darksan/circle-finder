@@ -91,28 +91,6 @@
           <span class="fav-count-badge tabular" id="header-fav-count">0</span>
         </button>
 
-        <button
-          type="button"
-          class="header-ad-btn"
-          id="header-ad-btn"
-          data-hisator-ad
-          aria-label="広告：HisatorNotebook のご紹介を見る"
-          title="広告：HisatorNotebook のご紹介を見る"
-        >
-          <picture>
-            <source srcset="./assets/images/hisator-logo.webp" type="image/webp" />
-            <img
-              src="./assets/images/hisator-logo.png"
-              alt=""
-              class="header-ad-logo"
-              width="22"
-              height="22"
-              decoding="async"
-            />
-          </picture>
-          <span class="header-ad-name">HisatorNotebook</span>
-          <span class="header-ad-tag">PR</span>
-        </button>
       </div>
     </div>
   </header>
@@ -330,6 +308,21 @@
       </div>
     </section>
 
+    <!-- ================= Verified External Portals Directory ================= -->
+    <section class="portals-section" id="portals" aria-labelledby="portals-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">LIVE SCHEDULE &amp; BOOKING PORTALS</p>
+          <h2 class="section-title" id="portals-heading">実際の最新日程・空き状況を主要サイトで探す</h2>
+          <p class="section-desc">
+            気になるジャンルが見つかったら、国内の代表的な体験予約・社会人サークル募集サイトから今週・今月の開催日程を直接チェックできます。
+          </p>
+        </div>
+        <div class="portals-grid" id="portals-grid"></div>
+      </div>
+    </section>
+  </main>
+
     <!-- ================= Native PR Banner (HisatorNotebook) ================= -->
     <section
       class="hisator-promo-section"
@@ -355,22 +348,10 @@
           <div>
             <div class="hisator-promo-eyebrow">
               <span class="hisator-ad-pill">広告 · PR</span>
-              <span>制作者のおすすめアプリ · Windows / Android 対応</span>
-            </div>
-            <h2 class="hisator-promo-title">
-              趣味の体験メモも、サークルの予定・作例写真も HisatorNotebook にまとめて整理
-            </h2>
-            <p class="hisator-promo-desc">
-              <strong>HisatorNotebook</strong> は、マインドマップ・ノート・PDF直接書き込み・動画メモ・AI連携をひとつに統合したオールインワンワークスペース。
-              陶芸の釉薬レシピや生け花の作例メモ、行きたい体験リスト・資格学習ノートの整理に活躍します。
-            </p>
-            <div class="hisator-promo-tags">
-              <span>階層マインドマップ</span>
-              <span>ノート・PDF編集</span>
-              <span>動画メモ</span>
-              <span>AI連携</span>
               <span>Windows / Android</span>
             </div>
+            <h2 class="hisator-promo-title">HisatorNotebook</h2>
+            <p class="hisator-promo-desc">マインドマップ・ノート・PDF・AI を 1 つのアプリに</p>
           </div>
 
           <div class="hisator-promo-actions">
@@ -381,7 +362,7 @@
               class="hisator-cta-btn"
               id="inline-hisator-link"
             >
-              <span>公式サイトを見る</span>
+              <span>公式サイト</span>
               <span aria-hidden="true">↗</span>
             </a>
             <button
@@ -396,21 +377,6 @@
         </aside>
       </div>
     </section>
-
-    <!-- ================= Verified External Portals Directory ================= -->
-    <section class="portals-section" id="portals" aria-labelledby="portals-heading">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">LIVE SCHEDULE &amp; BOOKING PORTALS</p>
-          <h2 class="section-title" id="portals-heading">実際の最新日程・空き状況を主要サイトで探す</h2>
-          <p class="section-desc">
-            気になるジャンルが見つかったら、国内の代表的な体験予約・社会人サークル募集サイトから今週・今月の開催日程を直接チェックできます。
-          </p>
-        </div>
-        <div class="portals-grid" id="portals-grid"></div>
-      </div>
-    </section>
-  </main>
 
   <!-- ================= Site Footer ================= -->
   <footer class="site-footer">
@@ -453,7 +419,7 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Sponsored / PR &amp; 設定</h3>
+          <h3 class="footer-heading">PR・設定</h3>
           <ul class="footer-links">
             <li>
               <a
@@ -462,22 +428,12 @@
                 rel="sponsored noopener noreferrer"
                 id="footer-hisator-link"
               >
-                <strong>HisatorNotebook</strong> — マップ・ノート・動画・AIを1つに ↗
-              </a>
-            </li>
-            <li>
-              <a href="https://hisator-notebook.com/features-windows.html" target="_blank" rel="sponsored noopener noreferrer">
-                HisatorNotebook Windows版の機能 ↗
-              </a>
-            </li>
-            <li>
-              <a href="https://hisator-notebook.com/features-android.html" target="_blank" rel="sponsored noopener noreferrer">
-                HisatorNotebook Android版の機能 ↗
+                HisatorNotebook (PR)
               </a>
             </li>
             <li>
               <button type="button" class="footer-link-btn" id="footer-adfree-btn" data-open-adfree>
-                HisatorNotebook 利用者 ID で広告を非表示
+                利用者 ID で広告を非表示
               </button>
             </li>
             <li>
@@ -505,76 +461,6 @@
     aria-labelledby="detail-modal-title"
   >
     <div class="modal-panel" id="detail-modal-content"></div>
-  </div>
-
-  <!-- ================= HisatorNotebook PR Modal ================= -->
-  <div
-    class="modal-backdrop is-hidden"
-    id="hisator-ad-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="hisator-ad-modal-title"
-  >
-    <div class="modal-panel modal-panel--narrow">
-      <div class="hisator-modal-top">
-        <div class="hisator-modal-bar">
-          <span class="hisator-modal-tag">SPONSORED / PR</span>
-          <button
-            type="button"
-            class="hisator-modal-close"
-            data-close-hisator-ad
-            aria-label="広告を閉じる"
-          >
-            ×
-          </button>
-        </div>
-        <div class="hisator-modal-brand">
-          <picture>
-            <source srcset="./assets/images/hisator-logo.webp" type="image/webp" />
-            <img src="./assets/images/hisator-logo.png" alt="HisatorNotebook" width="56" height="56" />
-          </picture>
-          <div>
-            <p class="hisator-modal-brand-name">HisatorNotebook</p>
-            <p class="hisator-modal-brand-sub">hisator-notebook.com · Windows / Android</p>
-          </div>
-        </div>
-        <h2 class="hisator-modal-headline" id="hisator-ad-modal-title">
-          マップもノートも動画も 1 つに。趣味も学びも整理するワークスペース
-        </h2>
-      </div>
-      <div class="hisator-modal-body">
-        <p style="font-size:13.5px;color:var(--ink-secondary);margin:0;">
-          <strong>HisatorNotebook</strong> は、階層マインドマップ・Markdownノート・PDF直接書き込み・動画メモ・AI連携を備えた統合ノートアプリです。
-          休日の体験記録や習い事の復習メモ、日々のアイデア整理に最適です。
-        </p>
-        <ul class="hisator-feature-list">
-          <li>階層マインドマップ</li>
-          <li>ノート・PDF直接編集</li>
-          <li>動画メモ＆分割画面</li>
-          <li>AI連携・30言語対応</li>
-        </ul>
-        <div class="hisator-modal-actions">
-          <a
-            href="https://hisator-notebook.com/"
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            class="hisator-cta-btn"
-            id="modal-hisator-link"
-          >
-            HisatorNotebook 公式サイトを見る ↗
-          </a>
-          <button type="button" class="btn btn-secondary" data-open-adfree>
-            HisatorNotebook の利用者 ID で広告を非表示
-          </button>
-        </div>
-        <p class="hisator-modal-note">
-          HisatorNotebook にログイン中の方は（Free プランでも可）、利用者 ID (UID) を登録すると本サイトの広告バナー・ボタンを非表示にできます。
-        </p>
-        <div style="text-align:right;">
-          <button type="button" class="btn btn-secondary btn-sm" data-close-hisator-ad>閉じる</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- ================= Ad-Free UID Modal ================= -->
