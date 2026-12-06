@@ -6,7 +6,7 @@
   <title>大人のサークル帖 — 年齢・性別で探す 社会人サークル・陶芸・生け花・体験イベントナビ</title>
   <meta
     name="description"
-    content="自分の年齢と性別を入れるだけで、参加条件に合う社会人サークル・陶芸体験・生け花・茶道・金継ぎ・スポーツ・料理・読書会・ボードゲームなどの週末イベントをすぐに探せる無料Webアプリ。"
+    content="年齢と性別を入れると、参加条件に合う社会人サークル・陶芸体験・生け花・茶道・金継ぎ・スポーツ・料理・読書会・ボードゲームなどの週末イベントを探せる無料Webアプリ"
   />
   <meta name="theme-color" content="#f6f2ea" />
 
@@ -15,7 +15,7 @@
   <meta property="og:title" content="大人のサークル帖 — 年齢・性別で探す 社会人サークル・体験イベントナビ" />
   <meta
     property="og:description"
-    content="年齢と性別を入れるだけで、陶芸体験・生け花・茶道・スポーツ・料理・読書会など参加できる社会人サークル＆イベント54種を瞬時に表示。"
+    content="年齢と性別を入れると、陶芸体験・生け花・茶道・スポーツ・料理・読書会など参加できる社会人サークル＆イベント54種を表示"
   />
   <meta property="og:image" content="https://pg-darksan.github.io/circle-finder/assets/images/hero-craft-studio.jpg" />
   <meta property="og:url" content="https://pg-darksan.github.io/circle-finder/" />
@@ -38,7 +38,7 @@
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Web",
       "inLanguage": "ja",
-      "description": "自分の年齢と性別を入力すると参加できる社会人サークルや陶芸体験・生け花などの週末イベントを探せるWebアプリ。",
+      "description": "年齢と性別を入力すると、参加できる社会人サークルや陶芸体験・生け花などの週末イベントを探せるWebアプリ",
       "url": "https://pg-darksan.github.io/circle-finder/"
     }
   </script>
@@ -106,7 +106,7 @@
             <p class="hero-lead">
               電動ろくろの陶芸体験や草月流・池坊の生け花、茶道・金継ぎなどの1日ものづくりから、
               ゆるフットサル・低山ハイキング・料理・読書会・ボードゲームまで。
-              自分の年齢と性別を入れるだけで、参加対象に合う社会人サークルとイベントがすぐに見つかります。
+              年齢と性別を入れると、参加対象に合う社会人サークルとイベントが見つかる
             </p>
           </div>
 
@@ -208,7 +208,7 @@
                 </button>
               </div>
               <p class="gender-note">
-                「男性」「女性」を選ぶと、女性限定の生け花・ヨガや男性限定の料理・サウナ部、男女別の対象年齢枠も正確に反映されます。
+                「男性」「女性」を選ぶと、女性限定の生け花・ヨガや男性限定の料理・サウナ部、男女別の対象年齢枠も反映される
               </p>
             </div>
 
@@ -220,7 +220,7 @@
               </label>
               <select id="area-select" class="styled-select" aria-label="希望エリアを選択"></select>
               <p class="gender-note">
-                お住まいの地域やオンライン開催に絞って表示できます。
+                地域やオンライン開催に絞って表示できる
               </p>
             </div>
           </div>
@@ -293,7 +293,7 @@
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
           <span id="visible-count-label" class="tabular" style="font-size:13px;font-weight:700;color:var(--ink-secondary);">表示中：54 件</span>
-          <span style="font-size:12px;color:var(--ink-muted);">各カードの「開催を探す ↗」から実際の予約・募集ページへ移動できます</span>
+          <span style="font-size:12px;color:var(--ink-muted);">各カードの「開催を探す ↗」から予約・募集ページへ移動できる</span>
         </div>
 
         <!-- Circle Cards Grid -->
@@ -301,8 +301,8 @@
 
         <!-- Empty State -->
         <div class="empty-state is-hidden" id="empty-state">
-          <h3>条件に一致するサークル・体験が見つかりませんでした</h3>
-          <p>絞り込みタグやエリア・キーワードを少し緩めると、参加できるイベントが表示されます。</p>
+          <h3>条件に一致するサークル・体験がない</h3>
+          <p>絞り込みタグやエリア・キーワードをゆるめると、参加できるイベントが表示される</p>
           <button type="button" class="btn btn-primary" id="empty-reset-btn">ジャンル・タグの絞り込みを解除</button>
         </div>
       </div>
@@ -315,7 +315,7 @@
           <p class="section-eyebrow">LIVE SCHEDULE &amp; BOOKING PORTALS</p>
           <h2 class="section-title" id="portals-heading">実際の最新日程・空き状況を主要サイトで探す</h2>
           <p class="section-desc">
-            気になるジャンルが見つかったら、国内の代表的な体験予約・社会人サークル募集サイトから今週・今月の開催日程を直接チェックできます。
+            国内の代表的な体験予約・社会人サークル募集サイトで、今週・今月の開催日程を確認できる
           </p>
         </div>
         <div class="portals-grid" id="portals-grid"></div>
@@ -391,8 +391,8 @@
             </span>
           </a>
           <p class="footer-desc">
-            年齢・性別ごとの参加目安をもとに、社会人サークルや陶芸・生け花などの1日体験ワークショップを横断的に探せる無料ガイドです。
-            実際の参加条件・料金・最新スケジュールは各遷移先の公式ページにてご確認ください。
+            年齢・性別ごとの参加目安をもとに、社会人サークルや陶芸・生け花などの1日体験ワークショップを横断的に探せる無料ガイド
+            実際の参加条件・料金・最新スケジュールは各遷移先の公式ページで確認
           </p>
           <div class="footer-visitors-card is-hidden" id="footer-visitor-card">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
