@@ -14,7 +14,7 @@
     { id: 'workshop', label: '1回体験OK（単発）' },
     { id: 'circle', label: '定期サークル' },
     { id: 'beginner', label: '初心者大歓迎' },
-    { id: 'solo', label: 'お一人参加85%以上' },
+    { id: 'solo', label: '一人参加向き' },
     { id: 'tebura', label: '手ぶらOK' },
     { id: 'online', label: 'オンライン可' },
     { id: 'budget', label: '無料〜2,000円' },
@@ -625,9 +625,9 @@
           '<div class="card-meta-item"><span class="card-meta-key">エリア</span><span class="card-meta-val">' +
           escapeHtml(c.areaLabel) +
           '</span></div>' +
-          '<div class="card-meta-item"><span class="card-meta-key">お一人率</span><span class="card-meta-val tabular">約' +
-          c.soloRate +
-          '%（初心者歓迎）</span></div>' +
+          '<div class="card-meta-item"><span class="card-meta-key">お一人参加</span><span class="card-meta-val">' +
+          (c.soloRate >= 85 ? 'とても多い（目安）' : '多い（目安）') +
+          '</span></div>' +
           '</div>' +
           '<div class="card-tags">' +
           tagsHtml +
