@@ -1,6 +1,6 @@
 # 大人のサークル帖（circle-finder）
 
-公開URL: https://pg-darksan.github.io/circle-finder/
+公開URL: https://circle-finder.hisator-notebook.com/
 
 自分の**年齢**と**性別**を入れるだけで、参加条件に合う社会人サークル・体験ワークショップ（陶芸体験・生け花・茶道・金継ぎ・吹きガラス・スポーツ・料理・読書会・ボードゲーム・朝活など全54種）をすぐに絞り込める無料Webアプリです。
 
